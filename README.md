@@ -1,5 +1,7 @@
 # minima
 
+<video src="https://github.com/kheu-555/minima/raw/main/demo-small.mp4" controls muted loop width="100%"></video>
+
 A minimalist, playful desktop shell for Wayland, built with [Quickshell](https://quickshell.org). One slim bar, a handful of panels, and a generated wallpaper made of bold color pillars that morphs into stripes or circles, reacts to your music and follows your terminal theme.
 
 Everything runs from a single four-color palette, so the bar, the panels, the wallpaper, the lock screen, your terminal, `btop`, `cava`, `micro` and `fastfetch` always look like one system.
