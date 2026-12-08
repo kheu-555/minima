@@ -281,8 +281,8 @@ Close other bars, notification daemons and wallpaper programs first (waybar, mak
 ## Installation
 
 ```sh
-git clone <https://github.com/kheu-555/minima.git>
-cd <minima>
+git clone https://github.com/kheu-555/minima.git
+cd minima
 bash install-minima.sh
 ```
 
