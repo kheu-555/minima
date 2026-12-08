@@ -357,4 +357,4 @@ Code identifiers and the IPC target names are in Spanish; the interface and docu
 
 - Built with [Quickshell](https://quickshell.org).
 - Font: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), SIL Open Font License 1.1 (see `fuentes/OFL.txt`).
-- Add a `LICENSE` file for your own code before publishing.
+- minima is released under the [MIT License](LICENSE).
