@@ -22,9 +22,9 @@ A minimalist, playful desktop shell for Wayland, built with [Quickshell](https:/
 
 ## Install
 
-    git clone <this-repo> minima
+    git clone https://github.com/kheu-555/minima.git
     cd minima
-    bash instalar-minima.sh --keybinds --start
+    bash install-minima.sh --keybinds --start
 
 The installer installs missing packages (pacman/AUR, apt, dnf), copies the shell to `~/.config/quickshell/minima`, adds autostart and keybinds to niri, Hyprland (Lua or classic config) or sway, validates the result with the compositor and restores your config if it is rejected. Useful flags: `--dry-run`, `--deps`, `--verify`, `--uninstall`.
 
