@@ -1,3 +1,5 @@
+
+
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -12,8 +14,8 @@ Scope {
     property bool comprobando: false
     property int fallos: 0
     property bool saliendo: false
-    readonly property var dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    readonly property var meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    readonly property var dias: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+    readonly property var meses: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 
     function probar() {
         if (comprobando || saliendo || clave === "") return
@@ -32,8 +34,13 @@ Scope {
 
     Timer {
         id: salida
-        interval: 560
-        onTriggered: { Estado.bloqueado = false; raiz.saliendo = false }
+        interval: 1250
+        onTriggered: {
+            Energia.revelar()
+            Estado.bloqueado = false
+            raiz.saliendo = false
+            Energia.soltar()
+        }
     }
 
     PamContext {
@@ -47,7 +54,7 @@ Scope {
             if (result === PamResult.Success) { raiz.fallos = 0; raiz.saliendo = true; salida.start() }
             else { raiz.fallos++; raiz.aviso = result === PamResult.MaxTries ? "Too many attempts. Wait a moment." : "Wrong password. Try again." }
         }
-        onError: { raiz.comprobando = false; raiz.clave = ""; raiz.aviso = "Could not verify it (PAM)." }
+        onError: { raiz.comprobando = false; raiz.clave = ""; raiz.aviso = "Could not check it (PAM)." }
     }
 
     WlSessionLock {
@@ -77,8 +84,14 @@ Scope {
                 id: contenido
                 anchors.fill: parent
                 focus: true
-                opacity: raiz.saliendo ? 0 : 1
-                Behavior on opacity { NumberAnimation { duration: 380; easing.type: Easing.InOutCubic } }
+                property real entrada: 0
+                SequentialAnimation on entrada {
+                    running: true
+                    PauseAnimation { duration: 700 }
+                    NumberAnimation { to: 1; duration: 1100; easing.type: Easing.OutCubic }
+                }
+                opacity: raiz.saliendo ? 0 : entrada
+                Behavior on opacity { enabled: raiz.saliendo; NumberAnimation { duration: 700; easing.type: Easing.InOutCubic } }
                 Keys.onPressed: e => { raiz.tecla(e); e.accepted = true }
 
                 Column {
@@ -92,7 +105,7 @@ Scope {
                         lineHeight: 0.85
                     }
                     Text {
-                        text: (raiz.dias[reloj.date.getDay()] + ", " + raiz.meses[reloj.date.getMonth()] + " " + reloj.date.getDate()).toUpperCase()
+                        text: (raiz.dias[reloj.date.getDay()] + " " + raiz.meses[reloj.date.getMonth()] + " " + reloj.date.getDate()).toUpperCase()
                         color: superficie.paleta.texto
                         font.family: Tema.fuente; font.weight: Font.Bold
                         font.pixelSize: 20; font.letterSpacing: 4

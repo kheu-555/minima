@@ -54,7 +54,7 @@ Ventana {
             x: 32; y: 30; width: parent.width - 64
             avance: telon.tramo(0.5, 0.92)
             desdeArriba: true
-            Texto { text: ventana.portapapeles ? "CLIPBOARD" : "WHAT TO OPEN?"; font.pixelSize: 44; font.weight: Font.Bold }
+            Texto { text: ventana.portapapeles ? "CLIPBOARD" : "OPEN WHAT?"; font.pixelSize: 44; font.weight: Font.Bold }
         }
         Bloque {
             id: cambio
@@ -243,7 +243,7 @@ Ventana {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             visible: ventana.portapapeles && ventana.copiados.length === 0
-            text: !Portapapeles.revisado ? "" : !Portapapeles.instalado ? "This needs wl-clipboard." : "You haven't copied anything yet."
+            text: !Portapapeles.revisado ? "" : !Portapapeles.instalado ? "This needs wl-clipboard." : "You have not copied anything yet."
         }
     }
 }

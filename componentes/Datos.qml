@@ -1,3 +1,4 @@
+
 import QtQuick
 import Quickshell
 import qs.servicios
@@ -6,8 +7,8 @@ Ficha {
     id: raiz
     required property int cual
 
-    readonly property var dias: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-    readonly property var meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    readonly property var dias: ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+    readonly property var meses: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
     SystemClock { id: reloj; precision: SystemClock.Minutes }
     function pct(v) { return v < 0 ? "—" : Math.round(v * 100) + " %" }
     function diaDelAnio(f) { return Math.round((Date.UTC(f.getFullYear(), f.getMonth(), f.getDate()) - Date.UTC(f.getFullYear(), 0, 1)) / 86400000) + 1 }
@@ -24,20 +25,20 @@ Ficha {
                        { n: "disk", v: pct(Info.disco) },
                        { n: "uptime", v: Info.encendido }]
             if (Info.bateria >= 0) l.push({ n: "battery " + Info.cargando, v: Info.bateria + " %" })
-            return { t: "system", g: pct(Info.cpu), d: "of processor", f: l }
+            return { t: "system", g: pct(Info.cpu), d: "processor", f: l }
         }
         if (cual === 2) return {
-            t: "today", g: Qt.formatTime(f, "HH:mm"), d: dias[f.getDay()] + ", " + meses[f.getMonth()] + " " + f.getDate(),
+            t: "today", g: Qt.formatTime(f, "HH:mm"), d: dias[f.getDay()] + " " + meses[f.getMonth()] + " " + f.getDate(),
             f: [{ n: "week", v: String(semana(f)) },
                 { n: "day of year", v: String(diaDelAnio(f)) },
                 { n: "left", v: (diaDelAnio(new Date(f.getFullYear(), 11, 31)) - diaDelAnio(f)) + " days" }]
         }
         if (cual === 3) {
-            if (!Info.interfaz) return { t: "network", g: "offline", d: "", f: [] }
+            if (!Info.interfaz) return { t: "network", g: "no network", d: "", f: [] }
             return {
                 t: "network", g: Info.wifi || "wired", d: Info.interfaz,
-                f: [{ n: "download", v: Info.velocidad(Info.bajada) },
-                    { n: "upload", v: Info.velocidad(Info.subida) },
+                f: [{ n: "down", v: Info.velocidad(Info.bajada) },
+                    { n: "up", v: Info.velocidad(Info.subida) },
                     { n: "local address", v: Info.ip || "—" }]
             }
         }
@@ -45,7 +46,7 @@ Ficha {
         const salida = Sistema.salida ? Sistema.nombreDe(Sistema.salida) : "—"
         const l = [{ n: "volume", v: !Sistema.hayAudio ? "—" : Sistema.silencio ? "muted" : pct(Sistema.volumen) },
                    { n: "output", v: salida }]
-        if (!p || !p.trackTitle) return { t: "sound", g: Audio.sonando ? "playing" : "quiet", d: "", f: l }
+        if (!p || !p.trackTitle) return { t: "sound", g: Audio.sonando ? "playing" : "calm", d: "", f: l }
         return { t: p.isPlaying ? "playing" : "paused", g: p.trackTitle, d: p.trackArtist || p.identity, f: l }
     }
     titulo: ficha.t

@@ -1,3 +1,4 @@
+
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -7,25 +8,25 @@ Singleton {
     id: raiz
 
     readonly property var claras: [
-        { id: "c0", fondo: "#F6F2E9", texto: "#131D3A", columnas: ["#006AB8", "#FF5913", "#9FA1FF", "#131D3A", "#FFD07C"], alturas: [0.34, 0.56, 0.44, 0.70, 0.50] },
-        { id: "c1", fondo: "#FBE0D2", texto: "#131D3A", columnas: ["#9FA1FF", "#FFA01B", "#F43C24", "#35568C", "#006AB8"], alturas: [0.62, 0.38, 0.74, 0.48, 0.30] },
-        { id: "c2", fondo: "#B9D0F2", texto: "#131D3A", columnas: ["#131D3A", "#F43C24", "#F6F2E9", "#35568C", "#FFA01B"], alturas: [0.46, 0.70, 0.32, 0.56, 0.66] }
+        { id: "c0", fondo: "#F6F2EA", texto: "#17203A", columnas: ["#0B6FB8", "#FF6B2C", "#A9ABFF", "#17203A", "#FFD58A"], alturas: [0.34, 0.56, 0.44, 0.70, 0.50] },
+        { id: "c1", fondo: "#FBE3D6", texto: "#17203A", columnas: ["#A9ABFF", "#FFAA33", "#F4503A", "#3E5C8C", "#0B6FB8"], alturas: [0.62, 0.38, 0.74, 0.48, 0.30] },
+        { id: "c2", fondo: "#BFD4F2", texto: "#17203A", columnas: ["#17203A", "#F4503A", "#F6F2EA", "#3E5C8C", "#FFAA33"], alturas: [0.46, 0.70, 0.32, 0.56, 0.66] }
     ]
     readonly property var oscuras: [
-        { id: "o0", fondo: "#0B1228", texto: "#F6F2E9", columnas: ["#004A84", "#B83D0D", "#5255B0", "#858DC4", "#B88F4F"], alturas: [0.34, 0.56, 0.44, 0.70, 0.50] },
-        { id: "o1", fondo: "#181133", texto: "#F6F2E9", columnas: ["#6466C4", "#B86C19", "#A82D25", "#778AB5", "#005185"], alturas: [0.62, 0.38, 0.74, 0.48, 0.30] },
-        { id: "o2", fondo: "#082030", texto: "#F6F2E9", columnas: ["#22447A", "#A82D25", "#78819C", "#35568C", "#B86C19"], alturas: [0.46, 0.70, 0.32, 0.56, 0.66] }
+        { id: "o0", fondo: "#0E1428", texto: "#F6F2EA", columnas: ["#0B4F84", "#B84A1F", "#5C5FB0", "#8C93C4", "#B8935A"], alturas: [0.34, 0.56, 0.44, 0.70, 0.50] },
+        { id: "o1", fondo: "#1B1533", texto: "#F6F2EA", columnas: ["#6E70C4", "#B8742A", "#A83A33", "#7E8FB5", "#0A5585"], alturas: [0.62, 0.38, 0.74, 0.48, 0.30] },
+        { id: "o2", fondo: "#0C2230", texto: "#F6F2EA", columnas: ["#2B4A7A", "#A83A33", "#7C849C", "#3E5C8C", "#B8742A"], alturas: [0.46, 0.70, 0.32, 0.56, 0.66] }
     ]
 
     readonly property var franjasClaras: [
-        { id: "f0", fondo: "#F9F7F2", texto: "#131D3A", franjas: ["#E5D0BC", "#A1A1FF", "#FFDCA1", "#F66639", "#275165"], barras: [1, 2, 3, 4], bordes: [0.500, 0.599, 0.698, 0.797, 0.896] },
-        { id: "f1", fondo: "#FBEFE6", texto: "#131D3A", franjas: ["#FFDCA1", "#F66639", "#275165", "#E5D0BC", "#A1A1FF"], barras: [4, 1, 2, 1], bordes: [0.470, 0.550, 0.680, 0.780, 0.890] },
-        { id: "f2", fondo: "#F0F1FB", texto: "#131D3A", franjas: ["#D1D2FF", "#275165", "#F66639", "#FFDCA1", "#98C3BB"], barras: [1, 2, 4, 1], bordes: [0.540, 0.630, 0.700, 0.820, 0.910] }
+        { id: "f0", fondo: "#F9F7F3", texto: "#17203A", franjas: ["#E5D2C0", "#ABABFF", "#FFE0AB", "#F6754D", "#2E5365"], barras: [1, 2, 3, 4], bordes: [0.500, 0.599, 0.698, 0.797, 0.896] },
+        { id: "f1", fondo: "#FBF0E8", texto: "#17203A", franjas: ["#FFE0AB", "#F6754D", "#2E5365", "#E5D2C0", "#ABABFF"], barras: [4, 1, 2, 1], bordes: [0.470, 0.550, 0.680, 0.780, 0.890] },
+        { id: "f2", fondo: "#F1F2FB", texto: "#17203A", franjas: ["#D6D7FF", "#2E5365", "#F6754D", "#FFE0AB", "#9DC3BC"], barras: [1, 2, 4, 1], bordes: [0.540, 0.630, 0.700, 0.820, 0.910] }
     ]
     readonly property var franjasOscuras: [
-        { id: "g0", fondo: "#0F1921", texto: "#F9F7F2", franjas: ["#8C7B6D", "#6262B4", "#B89B67", "#B54B29", "#275165"], barras: [1, 2, 3, 0], bordes: [0.500, 0.599, 0.698, 0.797, 0.896] },
-        { id: "g1", fondo: "#1C1418", texto: "#F9F7F2", franjas: ["#B89B67", "#B54B29", "#275165", "#8C7B6D", "#6262B4"], barras: [0, 1, 3, 4], bordes: [0.470, 0.550, 0.680, 0.780, 0.890] },
-        { id: "g2", fondo: "#0F122A", texto: "#F9F7F2", franjas: ["#54569E", "#275165", "#B54B29", "#B89B67", "#5A8A83"], barras: [0, 2, 3, 4], bordes: [0.540, 0.630, 0.700, 0.820, 0.910] }
+        { id: "g0", fondo: "#111A21", texto: "#F9F7F3", franjas: ["#8C7D70", "#6B6BB4", "#B89E70", "#B55638", "#2E5365"], barras: [1, 2, 3, 0], bordes: [0.500, 0.599, 0.698, 0.797, 0.896] },
+        { id: "g1", fondo: "#1C1518", texto: "#F9F7F3", franjas: ["#B89E70", "#B55638", "#2E5365", "#8C7D70", "#6B6BB4"], barras: [0, 1, 3, 4], bordes: [0.470, 0.550, 0.680, 0.780, 0.890] },
+        { id: "g2", fondo: "#12152A", texto: "#F9F7F3", franjas: ["#5C5E9E", "#2E5365", "#B55638", "#B89E70", "#5F8A84"], barras: [0, 2, 3, 4], bordes: [0.540, 0.630, 0.700, 0.820, 0.910] }
     ]
 
     readonly property int diseno: datos.diseno >= 0 ? datos.diseno : (datos.franjas ? 1 : 0)
@@ -69,6 +70,26 @@ Singleton {
 
     function siguientePaleta() { datos.paleta = (paleta + 1) % paletas.length }
     function usar(ruta) { datos.imagen = ruta }
+
+    property var extraidos: null
+    readonly property bool coloresImagen: datos.coloresImagen
+    function alternarColoresImagen() { datos.coloresImagen = !datos.coloresImagen }
+
+    readonly property bool widgetEsfera: datos.widgetEsfera
+    readonly property bool widgetBarras: datos.widgetBarras
+    readonly property bool widgetMovimiento: datos.widgetMovimiento
+    readonly property int widgetsEncendidos: (widgetEsfera ? 1 : 0) + (widgetBarras ? 1 : 0) + (widgetMovimiento ? 1 : 0)
+    function alternarWidget(i) {
+        if (i === 0) datos.widgetEsfera = !datos.widgetEsfera
+        else if (i === 1) datos.widgetBarras = !datos.widgetBarras
+        else datos.widgetMovimiento = !datos.widgetMovimiento
+    }
+    function widgetEstado(i) { return i === 0 ? widgetEsfera : i === 1 ? widgetBarras : widgetMovimiento }
+
+    function alternarWidgetsImagen() {
+        const v = widgetsEncendidos === 0
+        datos.widgetEsfera = v; datos.widgetBarras = v; datos.widgetMovimiento = v
+    }
     function url(ruta) { return ruta ? "file://" + ruta.split("/").map(encodeURIComponent).join("/") : "" }
     function cambiarCarpeta(ruta) {
         let r = ruta.trim()
@@ -100,6 +121,10 @@ Singleton {
             property bool franjas: false
             property int diseno: -1
             property bool porHora: true
+            property bool coloresImagen: true
+            property bool widgetEsfera: true
+            property bool widgetBarras: true
+            property bool widgetMovimiento: true
             property int paletaFranjas: 0
         }
     }

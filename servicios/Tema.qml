@@ -4,10 +4,20 @@ import Quickshell
 
 Singleton {
 
-    readonly property color crema: "#F6F2E9"
-    readonly property color noche: "#131D3A"
-    readonly property color naranja: "#FF5913"
-    readonly property color lila: "#9FA1FF"
+    readonly property color baseCrema: "#F6F2EA"
+    readonly property color baseNoche: "#17203A"
+    readonly property color baseNaranja: "#FF6B2C"
+    readonly property color baseLila: "#A9ABFF"
+
+    readonly property bool deImagen: Fondos.coloresImagen && Fondos.imagen !== "" && Fondos.extraidos !== null
+    property color crema: deImagen ? Fondos.extraidos.crema : baseCrema
+    property color noche: deImagen ? Fondos.extraidos.noche : baseNoche
+    property color naranja: deImagen ? Fondos.extraidos.acento : baseNaranja
+    property color lila: deImagen ? Fondos.extraidos.acento2 : baseLila
+    Behavior on crema { ColorAnimation { duration: 900 } }
+    Behavior on noche { ColorAnimation { duration: 900 } }
+    Behavior on naranja { ColorAnimation { duration: 900 } }
+    Behavior on lila { ColorAnimation { duration: 900 } }
 
     readonly property bool oscuro: Fondos.oscuro
     property color papel: oscuro ? noche : crema
@@ -24,8 +34,11 @@ Singleton {
 
     readonly property int barra: 76
 
-    readonly property string usuario: Quickshell.env("USER") || Quickshell.env("LOGNAME") || ""
-    readonly property string frase: usuario !== "" ? "Alo " + usuario : "Alo"
+    readonly property string usuario: {
+        const u = Quickshell.env("USER") || Quickshell.env("LOGNAME") || (Quickshell.env("HOME") || "").split("/").pop()
+        return u.charAt(0).toUpperCase() + u.slice(1)
+    }
+    readonly property string frase: usuario === "" ? "Alo" : "Alo " + usuario
 
     readonly property int cicloFondo: 5
     readonly property string terminal: Quickshell.env("TERMINAL") || "foot"

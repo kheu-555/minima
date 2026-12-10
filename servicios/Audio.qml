@@ -1,3 +1,4 @@
+
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -5,7 +6,7 @@ import Quickshell.Io
 
 Singleton {
     id: raiz
-    readonly property bool escuchar: Fondos.imagen === ""
+    readonly property bool escuchar: true
     property bool sonando: false
     property var bandas: Array(24).fill(0)
     property real desde: 0

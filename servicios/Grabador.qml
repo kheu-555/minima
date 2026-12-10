@@ -1,3 +1,4 @@
+
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -39,8 +40,8 @@ Singleton {
         espera.restart()
     }
     function avisar(titulo, cuerpo) {
-        console.log("recorder:", titulo, cuerpo)
-        Quickshell.execDetached(["notify-send", "-a", "Recorder", titulo, cuerpo])
+        console.log("recording:", titulo, cuerpo)
+        Quickshell.execDetached(["notify-send", "-a", "Recording", titulo, cuerpo])
     }
 
     Timer {
@@ -79,7 +80,7 @@ Singleton {
         stdout: SplitParser { onRead: linea => { if (linea.startsWith("/")) raiz.archivo = linea } }
         stderr: SplitParser {
             onRead: linea => {
-                if (/error|failed|not found/i.test(linea)) { raiz.ultimoError = linea; console.warn("recorder:", linea) }
+                if (/error|failed|not found/i.test(linea)) { raiz.ultimoError = linea; console.warn("recording:", linea) }
             }
         }
         onExited: codigo => {
@@ -91,12 +92,12 @@ Singleton {
                 retoque.running = true
             }
             else if (codigo === 0) raiz.avisar("Recording saved", raiz.archivo)
-            else raiz.avisar("Could not record", raiz.ultimoError || ("the command exited with code " + codigo))
+            else raiz.avisar("Recording failed", raiz.ultimoError || ("the command exited with code " + codigo))
         }
     }
     Process {
         id: retoque
-        stderr: SplitParser { onRead: linea => console.warn("recorder:", linea) }
+        stderr: SplitParser { onRead: linea => console.warn("recording:", linea) }
         onExited: codigo => raiz.avisar(codigo === 0 ? "Recording ready" : "Could not apply saturation", raiz.archivo)
     }
     Process {

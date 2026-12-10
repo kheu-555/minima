@@ -1,3 +1,4 @@
+
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -22,6 +23,8 @@ Variants {
             id: telon
             anchors.fill: parent
             abierta: Energia.cubriendo
+            inmediato: Energia.inmediato
+            duracion: Energia.duracion
             capa1: Tema.naranja
             capa2: Tema.lila
             fondo: Fondos.franjas ? Fondos.franjaActual.fondo : Fondos.actual.fondo

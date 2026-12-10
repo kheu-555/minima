@@ -1,3 +1,4 @@
+
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -59,7 +60,7 @@ PanelWindow {
     NumberAnimation {
         id: revelar
         property: "avance"
-        duration: 1400 * Tema.ritmo
+        duration: 1900 * Tema.ritmo
         onFinished: Qt.callLater(ventana.terminar)
     }
     function terminar() {
@@ -128,51 +129,154 @@ PanelWindow {
         }
     }
 
+    readonly property real graves: Fondos.widgetMovimiento && Audio.sonando && Audio.bandas.length ? (Audio.bandas[0] + Audio.bandas[1] + Audio.bandas[2] + Audio.bandas[3]) / 4 : 0
+    property real pulso: graves * 0.03
+    Behavior on pulso { NumberAnimation { duration: 90 } }
+
     component Capa: Item {
         id: capa
         property string ruta: ""
         property real avance: 0
         readonly property int estado: foto.status
         readonly property bool completa: avance >= 1
-        function curva(x) { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }
-        readonly property real alcance: Math.sqrt(width * width + height * height) / 2 + 2
+        function paso(v, ini, fin) {
+            const x = Math.max(0, Math.min(1, (v - ini) / (fin - ini)))
+            return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+        }
+        function mezcla(a, b, k) { return a + (b - a) * k }
+
+        readonly property real hueco: Math.round(width * 0.012)
+        readonly property real inicio: Tema.barra + (width - Tema.barra) * 0.34
+        readonly property real anchoP: (width - inicio - hueco * 5) / 5
+
+        property real zoomLento: 1
+        SequentialAnimation on zoomLento {
+            running: capa.visible && Fondos.widgetMovimiento; loops: Animation.Infinite
+            NumberAnimation { to: 1.05; duration: 24000; easing.type: Easing.InOutSine }
+            NumberAnimation { to: 1.0; duration: 24000; easing.type: Easing.InOutSine }
+        }
+        property real mov: Fondos.widgetMovimiento ? 1 : 0
+        Behavior on mov { NumberAnimation { duration: 800 } }
+        readonly property real escala: (1 + 0.1 * Math.pow(1 - Math.min(1, avance), 3)) * (1 + (zoomLento - 1) * mov) * (1 + ventana.pulso)
         anchors.fill: parent
         visible: ruta !== "" && avance > 0
         onEstadoChanged: Qt.callLater(ventana.revisar, capa)
 
-        Disco {
-            visible: !capa.completa && r > 0.5
-            cx: capa.width / 2; cy: capa.height / 2
-            r: capa.alcance * capa.curva(capa.avance * 1.18)
-            color: Fondos.paletas[Fondos.paleta].columnas[1]
-        }
-
-        ClippingRectangle {
-            id: ojo
-            readonly property real r: capa.alcance * capa.curva((capa.avance - 0.12) / 0.8)
-            x: capa.completa ? 0 : capa.width / 2 - r
-            y: capa.completa ? 0 : capa.height / 2 - r
-            width: capa.completa ? capa.width : 2 * r
-            height: capa.completa ? capa.height : 2 * r
-            radius: capa.completa ? 0 : r
-            color: "transparent"
-            visible: capa.completa || r > 0.5
-            Image {
-                id: foto
-                x: -ojo.x
-                y: -ojo.y
-                width: capa.width
-                height: capa.height
-
-                scale: 1 + 0.14 * Math.pow(1 - Math.min(1, capa.avance), 3)
-                source: Fondos.url(capa.ruta)
-                sourceSize: Qt.size(ventana.width * ventana.devicePixelRatio, ventana.height * ventana.devicePixelRatio)
-                fillMode: Image.PreserveAspectCrop
-                asynchronous: true
-                autoTransform: true
+        Repeater {
+            model: 5
+            ClippingRectangle {
+                id: pilar
+                required property int index
+                readonly property real crece: capa.paso(capa.avance, index * 0.05, 0.5 + index * 0.05)
+                readonly property real abre: capa.paso(capa.avance, 0.5 + index * 0.04, 0.97)
+                readonly property real altoPilar: capa.height * Fondos.actual.alturas[index]
+                x: capa.mezcla(capa.inicio + index * (capa.anchoP + capa.hueco), index * capa.width / 5, abre)
+                width: capa.mezcla(capa.anchoP, capa.width / 5 + 1, abre)
+                height: capa.mezcla(altoPilar * crece, capa.height, abre)
+                y: capa.height - height
+                topLeftRadius: Math.min(width / 2, height) * (1 - abre)
+                topRightRadius: topLeftRadius
+                color: Fondos.actual.columnas[index]
+                visible: !capa.completa && height > 0.5
+                Item {
+                    x: -pilar.x; y: -pilar.y
+                    width: capa.width; height: capa.height
+                    opacity: capa.paso(capa.avance, index * 0.05 + 0.18, 0.55 + index * 0.05)
+                    transform: Scale { origin.x: capa.width / 2; origin.y: capa.height / 2; xScale: capa.escala; yScale: capa.escala }
+                    Image {
+                        anchors.fill: parent
+                        source: foto.source
+                        sourceSize: foto.sourceSize
+                        fillMode: Image.PreserveAspectCrop
+                        autoTransform: true
+                    }
+                }
             }
+        }
+        Image {
+            id: foto
+            anchors.fill: parent
+            visible: capa.completa
+            scale: capa.escala
+            source: Fondos.url(capa.ruta)
+            sourceSize: Qt.size(ventana.width * ventana.devicePixelRatio, ventana.height * ventana.devicePixelRatio)
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+            autoTransform: true
         }
     }
     Capa { id: uno }
     Capa { id: dos }
+
+    SobreImagen {
+        z: 5
+        anchors.fill: parent
+        margen: Tema.barra
+        ruta: ventana.puesta
+        activo: Audio.sonando && ventana.puesta !== ""
+        conEsfera: Fondos.widgetEsfera
+        conBarras: Fondos.widgetBarras
+        bandas: Audio.bandas
+        visible: ventana.puesta !== ""
+    }
+
+    Canvas {
+        id: lienzo
+        readonly property string imagen: Fondos.url(Fondos.imagen)
+        readonly property bool mio: ventana.screen === Quickshell.screens[0]
+        width: 64; height: 36
+        opacity: 0.01
+        renderTarget: Canvas.Image
+        property string cargada: ""
+        onImagenChanged: {
+            if (!mio) return
+            if (cargada !== "") unloadImage(cargada)
+            cargada = ""
+            if (imagen !== "") { loadImage(imagen); cargada = imagen }
+            else Fondos.extraidos = null
+        }
+        Component.onCompleted: if (mio && imagen !== "") { loadImage(imagen); cargada = imagen }
+        onImageLoaded: requestPaint()
+        onPaint: {
+            if (!mio || cargada === "" || !isImageLoaded(cargada)) return
+            const c = getContext("2d")
+            c.clearRect(0, 0, width, height)
+            c.drawImage(cargada, 0, 0, width, height)
+            const d = c.getImageData(0, 0, width, height).data
+            const cubos = {}
+            for (let i = 0; i < d.length; i += 4) {
+                if (d[i + 3] < 200) continue
+                const k = ((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4)
+                const b = cubos[k] || (cubos[k] = { n: 0, r: 0, g: 0, b: 0 })
+                b.n++; b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2]
+            }
+            const lista = Object.values(cubos).map(b => {
+                const r = b.r / b.n, g = b.g / b.n, bl = b.b / b.n
+                const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl)
+                const sat = mx === 0 ? 0 : (mx - mn) / mx, val = mx / 255
+
+                return { r: r, g: g, b: bl, peso: b.n * (0.2 + sat) * (val > 0.2 && val < 0.97 ? 1 : 0.25) }
+            }).sort((x, y) => y.peso - x.peso)
+            const elegidos = []
+            for (const e of lista) {
+                if (elegidos.every(o => Math.hypot(o.r - e.r, o.g - e.g, o.b - e.b) > 80)) elegidos.push(e)
+                if (elegidos.length === 2) break
+            }
+            if (elegidos.length === 0) return
+            const col = e => Qt.rgba(e.r / 255, e.g / 255, e.b / 255, 1)
+            const sat = (o, minimo) => o.hslSaturation < 0.08 ? o.hslSaturation : Math.max(minimo, Math.min(0.9, o.hslSaturation * 1.15))
+
+            const acento = c1 => Qt.hsla(c1.hslHue, sat(c1, 0.55), Math.max(0.58, Math.min(0.74, c1.hslLightness)), 1)
+            const a1 = col(elegidos[0])
+            const a2 = elegidos.length > 1 ? col(elegidos[1]) : Qt.hsla((a1.hslHue + 0.12) % 1, a1.hslSaturation, a1.hslLightness, 1)
+            const tono = a1.hslHue < 0 ? 0 : a1.hslHue
+            const sb = a1.hslSaturation < 0.08 ? a1.hslSaturation : 0.4
+            Fondos.extraidos = {
+                acento: acento(a1),
+                acento2: acento(a2),
+                noche: Qt.hsla(tono, sb, 0.13, 1),
+                crema: Qt.hsla(tono, sb * 0.8, 0.95, 1)
+            }
+        }
+    }
 }

@@ -75,7 +75,7 @@ PanelWindow {
             width: 20; height: implicitWidth
             id: fecha
             elide: Text.ElideNone
-            text: Qt.locale("en_US").toString(reloj.date, "dddd MMM d").toUpperCase()
+            text: Qt.locale("en_US").toString(reloj.date, "ddd MMM d").toUpperCase()
             font.pixelSize: 13; font.weight: Font.Bold; font.letterSpacing: 2
             transform: [ Rotation { angle: -90 }, Translate { y: fecha.implicitWidth } ]
         }

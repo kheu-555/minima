@@ -10,7 +10,8 @@ Ventana {
     property string porConfirmar: ""
     property bool editando: false
     property bool verSalidas: false
-    onAbiertaChanged: if (abierta) { porConfirmar = ""; editando = false; verSalidas = false; Sistema.refrescar(); Grabador.revisar() }
+    property bool verWidgets: false
+    onAbiertaChanged: if (abierta) { porConfirmar = ""; editando = false; verSalidas = false; verWidgets = false; Sistema.refrescar(); Grabador.revisar() }
     Timer { running: ventana.porConfirmar !== ""; interval: 3500; onTriggered: ventana.porConfirmar = "" }
 
     function editarComando() {
@@ -60,7 +61,7 @@ Ventana {
                 property real avance: ventana.verSalidas ? 1 : 0
                 Behavior on avance { NumberAnimation { duration: Tema.gesto; easing.type: Easing.InOutCubic } }
                 readonly property real alto: Sistema.salidas.length ? Math.min(lista.contentHeight, 212) : 48
-                height: alto * avance
+                height: (alto + columna.spacing) * avance - columna.spacing
                 visible: avance > 0
                 clip: true
                 ListView {
@@ -132,9 +133,96 @@ Ventana {
                         }
                         Texto {
                             anchors { left: parent.left; bottom: parent.bottom; margins: 12 }
-                            text: !tecla.enabled ? "n/a" : tecla.on ? "on" : "off"
+                            text: !tecla.enabled ? "n/a" : tecla.on ? "yes" : "no"
                             color: tecla.tinta
                             font.pixelSize: 24; font.weight: Font.Bold
+                        }
+                    }
+                }
+            }
+            Row {
+                spacing: 8
+                Bloque {
+                    id: deImagen
+                    width: (columna.width - 8) / 2; height: 80
+                    border.color: Tema.texto; border.width: 2
+                    activo: Fondos.coloresImagen
+                    relleno: Tema.texto
+                    realce: Tema.lila
+                    onPulsado: Fondos.alternarColoresImagen()
+                    Texto {
+                        x: 12; y: 10; width: parent.width - 24
+                        text: "Image colors"
+                        color: deImagen.tinta
+                        font.weight: Font.Bold; wrapMode: Text.Wrap
+                    }
+                    Texto {
+                        anchors { left: parent.left; bottom: parent.bottom; margins: 12 }
+                        text: Fondos.coloresImagen ? "yes" : "no"
+                        color: deImagen.tinta
+                        font.pixelSize: 24; font.weight: Font.Bold
+                    }
+                }
+                Bloque {
+                    id: widgetsBtn
+                    width: (columna.width - 8) / 2; height: 80
+                    border.color: Tema.texto; border.width: 2
+                    activo: Fondos.widgetsEncendidos > 0 || ventana.verWidgets
+                    relleno: Tema.texto
+                    realce: Tema.lila
+                    onPulsado: Fondos.alternarWidgetsImagen()
+                    MouseArea {
+                        anchors.fill: parent
+                        acceptedButtons: Qt.RightButton
+                        onClicked: ventana.verWidgets = !ventana.verWidgets
+                    }
+                    Texto {
+                        x: 12; y: 10; width: parent.width - 24
+                        text: "Image widgets"
+                        color: widgetsBtn.tinta
+                        font.weight: Font.Bold; wrapMode: Text.Wrap
+                    }
+                    Texto {
+                        anchors { left: parent.left; bottom: parent.bottom; margins: 12 }
+                        text: Fondos.widgetsEncendidos === 3 ? "all" : Fondos.widgetsEncendidos === 0 ? "none" : Fondos.widgetsEncendidos + " of 3"
+                        color: widgetsBtn.tinta
+                        font.pixelSize: 24; font.weight: Font.Bold
+                    }
+                }
+            }
+            Item {
+                width: parent.width
+                property real avance: ventana.verWidgets ? 1 : 0
+                Behavior on avance { NumberAnimation { duration: Tema.gesto; easing.type: Easing.InOutCubic } }
+                height: (100 + columna.spacing) * avance - columna.spacing
+                visible: avance > 0
+                clip: true
+                Row {
+                    spacing: 8
+                    Repeater {
+                        model: 3
+                        Bloque {
+                            id: unWidget
+                            required property int index
+                            readonly property bool on: Fondos.widgetEstado(index)
+                            width: (columna.width - 16) / 3; height: 100
+                            border.color: Tema.texto; border.width: 2
+                            activo: on
+                            relleno: Tema.texto
+                            realce: Tema.lila
+                            onPulsado: Fondos.alternarWidget(index)
+                            Texto {
+                                x: 12; y: 10; width: parent.width - 24
+                                text: ["Sphere", "Bottom bars", "Motion"][unWidget.index]
+                                color: unWidget.tinta
+                                font.weight: Font.Bold; wrapMode: Text.Wrap
+                            }
+                            Texto {
+                                anchors { left: parent.left; bottom: parent.bottom; margins: 12 }
+                                text: unWidget.on ? "yes" : "no"
+                                color: unWidget.tinta
+                                font.pixelSize: 24; font.weight: Font.Bold
+                            }
                         }
                     }
                 }
@@ -161,7 +249,7 @@ Ventana {
                         }
                         Texto {
                             anchors { left: parent.left; bottom: parent.bottom; margins: 12 }
-                            text: modo.on ? "on" : "off"
+                            text: modo.on ? "yes" : "no"
                             color: modo.tinta
                             font.pixelSize: 24; font.weight: Font.Bold
                         }

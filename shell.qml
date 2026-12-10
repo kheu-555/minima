@@ -1,3 +1,4 @@
+
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -11,7 +12,7 @@ ShellRoot {
     function pintarTerminal() {
         if (temas.running) { pendiente = true; return }
         temas.command = ["sh", Quickshell.shellPath("temas/aplicar.sh"), Fondos.oscuro ? "oscuro" : "claro",
-            String(Tema.crema), String(Tema.noche), String(Tema.naranja), String(Tema.lila)]
+            String(Tema.baseCrema), String(Tema.baseNoche), String(Tema.baseNaranja), String(Tema.baseLila)]
         temas.running = true
     }
     Process {
@@ -49,16 +50,17 @@ ShellRoot {
 
     IpcHandler {
         target: "shell"
-        function lanzador(): void { Estado.alternar("lanzador") }
-        function ajustes(): void { Estado.alternar("ajustes") }
-        function avisos(): void { Estado.alternar("avisos") }
-        function energia(): void { Estado.cerrar(); Fondos.irACirculos() }
-        function bloquear(): void { Estado.cerrar(); Estado.bloqueado = true }
-        function fondos(): void { Estado.alternar("fondos") }
-        function colores(): void { Fondos.siguienteColor() }
-        function diseno(): void { Fondos.siguienteDiseno() }
-        function oscuro(): void { Fondos.alternarOscuro() }
-        function grabar(): void { Grabador.alternar(Estado.pantalla ?? Quickshell.screens[0]) }
-        function cerrar(): void { Estado.cerrar() }
+        function launcher(): void { Estado.alternar("lanzador") }
+        function settings(): void { Estado.alternar("ajustes") }
+        function notifications(): void { Estado.alternar("avisos") }
+        function power(): void { Estado.cerrar(); Fondos.irACirculos() }
+        function lock(): void { Estado.cerrar(); Estado.bloqueado = true }
+        function wallpapers(): void { Estado.alternar("fondos") }
+        function colors(): void { Fondos.siguienteColor() }
+        function design(): void { Fondos.siguienteDiseno() }
+        function dark(): void { Fondos.alternarOscuro() }
+        function widgets(): void { Fondos.alternarWidgetsImagen() }
+        function record(): void { Grabador.alternar(Estado.pantalla ?? Quickshell.screens[0]) }
+        function close(): void { Estado.cerrar() }
     }
 }

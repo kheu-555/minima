@@ -1,3 +1,5 @@
+
+
 import QtQuick
 import QtQuick.Shapes
 import qs.servicios
@@ -27,7 +29,7 @@ Item {
         PauseAnimation { duration: 350 }
         NumberAnimation { target: raiz; property: "arranque"; from: 0; to: 1; duration: 1900 * Tema.ritmo }
     }
-    NumberAnimation { id: hunde; target: raiz; property: "arranque"; to: 0; duration: 480 * Tema.ritmo; easing.type: Easing.InCubic }
+    NumberAnimation { id: hunde; target: raiz; property: "arranque"; to: 0; duration: 1000 * Tema.ritmo; easing.type: Easing.InOutCubic }
     function crecer() { hunde.stop(); arranca.stop(); arranque = 0; arranca.start() }
     function hundir() { arranca.stop(); hunde.start() }
     function crece(i) {
@@ -385,7 +387,8 @@ Item {
         Rectangle {
             anchors.fill: parent
             scale: esfera.latido
-            visible: barras.abierto === 0
+
+            opacity: 1 - raiz.tramo(barras.abierto, 0, 0.4)
             readonly property real curva: Math.min(width / 2, height / 2 + (1 - esfera.m) * height / 2)
             topLeftRadius: curva * (1 - esfera.k)
             topRightRadius: topLeftRadius
@@ -439,22 +442,24 @@ Item {
     Item {
         id: barras
         property real abierto: raiz.franjas && raiz.musica && raiz.rayas > 0.97 ? 1 : 0
-        Behavior on abierto { NumberAnimation { duration: (raiz.franjas ? 1000 : 250) * Tema.ritmo } }
+        Behavior on abierto { NumberAnimation { duration: (raiz.franjas ? 1000 : 520) * Tema.ritmo; easing.type: Easing.InOutCubic } }
         readonly property int cuantas: 24
         readonly property var tonos: raiz.ft > 0.4 ? raiz.fn : raiz.fa
         anchors.fill: parent
         visible: abierto > 0
+        opacity: raiz.tramo(abierto, 0, 0.4)
 
         Repeater {
             model: barras.cuantas
             Rectangle {
                 required property int index
                 readonly property int banda: barras.cuantas - 1 - index
-                readonly property real fila: raiz.height / barras.cuantas
+                readonly property real filaPantalla: raiz.height / barras.cuantas
+                readonly property real fila: esfera.height / barras.cuantas
                 readonly property real k: raiz.tramo(barras.abierto, banda * 0.012, 0.7 + banda * 0.012)
                 readonly property real base: esfera.width
 
-                readonly property bool juntoAFrase: index * fila < frase.y + frase.height + 8 && frase.text !== ""
+                readonly property bool juntoAFrase: index * filaPantalla < frase.y + frase.height + 8 && frase.text !== ""
                 readonly property real tope: juntoAFrase ? frase.x + frase.width + 32 : raiz.margen + 48
                 readonly property real maximo: Math.max(base, esfera.x + esfera.width - tope)
                 readonly property real largo: base * 0.3 + (raiz.bandas[banda] || 0) * (maximo - base * 0.3)
@@ -462,7 +467,7 @@ Item {
                 width: raiz.mezcla(base, largo, k)
                 x: esfera.x + esfera.width - width
                 height: fila * (1 - 0.36 * k) + 0.6 * (1 - k)
-                y: index * fila + fila * 0.18 * k
+                y: esfera.y + index * fila + fila * 0.18 * k
                 topLeftRadius: height / 2 * k
                 bottomLeftRadius: topLeftRadius
                 color: raiz.fundir(barras.tonos.franjas[0], barras.tonos.franjas[barras.tonos.barras[Math.floor(banda / 6)]], k)

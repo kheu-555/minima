@@ -1,3 +1,5 @@
+
+
 import QtQuick
 import qs.servicios
 
@@ -11,10 +13,11 @@ Item {
     property real origenY: 1
     property string barrido: "izquierda"
     property int duracion: Tema.cortina
+    property bool inmediato: false
     default property alias contenido: lienzo.data
 
     property real t: abierta ? 1 : 0
-    Behavior on t { NumberAnimation { duration: raiz.duracion } }
+    Behavior on t { enabled: !raiz.inmediato; NumberAnimation { duration: raiz.duracion } }
 
     function tramo(a, b) {
         const x = Math.max(0, Math.min(1, (t - a) / (b - a)))
