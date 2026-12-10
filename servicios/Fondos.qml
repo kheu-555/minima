@@ -69,7 +69,20 @@ Singleton {
     property bool buscando: false
 
     function siguientePaleta() { datos.paleta = (paleta + 1) % paletas.length }
-    function usar(ruta) { datos.imagen = ruta }
+    property bool circular: false
+    property bool avanzarAlTerminar: false
+    function usar(ruta) { circular = false; datos.imagen = ruta }
+    function siguienteImagen() {
+        if (imagenes.length < 2) {
+            avanzarAlTerminar = true
+            explorar()
+            return
+        }
+        const i = imagenes.indexOf(datos.imagen)
+        circular = true
+        datos.imagen = imagenes[(i + 1) % imagenes.length]
+    }
+    function siguienteFondo() { imagen === "" ? siguienteColor() : siguienteImagen() }
 
     property var extraidos: null
     readonly property bool coloresImagen: datos.coloresImagen
@@ -134,6 +147,7 @@ Singleton {
             onStreamFinished: {
                 raiz.imagenes = text.split("\n").filter(l => l !== "")
                 raiz.buscando = false
+                if (raiz.avanzarAlTerminar) { raiz.avanzarAlTerminar = false; if (raiz.imagenes.length > 1) raiz.siguienteImagen() }
             }
         }
     }

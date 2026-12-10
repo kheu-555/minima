@@ -3,19 +3,35 @@
 set -u
 uso() {
     cat <<'U'
-Installs minima: copies the shell, installs what is missing, connects it to niri, Hyprland or sway and checks that it starts.
+install-minima.sh - installs minima, a minimalist Quickshell desktop shell.
 
-Usage: bash instalar-minima.sh [options]
-  --start               start the shell when done
-  --deps                install missing packages without asking
-  --no-packages         never install packages
-  --keybinds            add the keyboard shortcuts to the compositor config
-  --compositor=a,b      only niri, hyprland and/or sway
-  --no-compositor       do not touch any compositor config
-  --verify              only check that the shell loads
-  --dry-run             show what would be done without changing anything
-  --uninstall           remove minima and restore backups
-  -h, --help            this help
+By default it: checks quickshell, copies the shell to ~/.config/quickshell/minima,
+checks the programs it uses (offering to install what is missing), adds the autostart
+line to your compositor (niri, Hyprland or sway) and tests that the shell loads.
+Every file it changes is backed up first.
+
+Usage: bash install-minima.sh [options]
+
+Options:
+  --start            Start the shell when the installation finishes.
+  --deps             Install missing packages without asking
+                     (pacman + AUR helper, apt or dnf; uses sudo).
+  --no-packages      Never install packages; only list what is missing.
+  --keybinds         Also add the keyboard shortcuts (launcher, settings,
+                     notifications, power menu, lock, record) to the compositor config.
+  --compositor=LIST  Only configure these compositors: niri, hyprland, sway
+                     (comma separated, e.g. --compositor=niri,sway).
+  --no-compositor    Do not touch any compositor config.
+  --verify           Only check that an installed shell loads without errors.
+  --dry-run          Show what would be done without changing anything.
+  --uninstall        Remove minima, its autostart and keybinds, and restore the
+                     backups of your config files.
+  -h, --help         Show this help.
+
+Examples:
+  bash install-minima.sh --keybinds --start
+  bash install-minima.sh --dry-run
+  bash install-minima.sh --compositor=hyprland --no-packages
 U
 }
 destino="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/minima"
@@ -285,7 +301,7 @@ case "$comp_actual" in sway) nota "sway has no workspaces in the protocol the ba
 titulo "2. Copying the shell to $destino"
 if [ "$aqui" = "$destino" ]; then
     bien "you are already running it from there"
-elif [ -d "$destino" ] && diff -rq -x instalar-minima.sh "$aqui" "$destino" >/dev/null 2>&1; then
+elif [ -d "$destino" ] && diff -rq -x install-minima.sh "$aqui" "$destino" >/dev/null 2>&1; then
     bien "already up to date; nothing to copy"
 else
     if [ -e "$destino" ]; then
@@ -294,7 +310,7 @@ else
     fi
     hacer mkdir -p "$(dirname "$destino")"
     if hacer cp -r "$aqui" "$destino"; then
-        hacer rm -f "$destino/instalar-minima.sh"; bien "copied"
+        hacer rm -f "$destino/install-minima.sh"; bien "copied"
     else aviso "could not copy"; exit 1; fi
 
     ls -dt "$destino".antes-* 2>/dev/null | tail -n +4 | while read -r vieja; do hacer rm -rf "$vieja"; nota "removed the old backup $vieja"; done
@@ -335,7 +351,7 @@ if [ "${#faltan_pq[@]}" -gt 0 ]; then
             if tengo "${faltan[$i]}"; then bien "${faltan[$i]} is now installed"; else aviso "${faltan[$i]} is still missing; that feature will not work"; fi
         done
     else
-        echo "  Cuando quieras:  bash instalar-minima.sh --deps"
+        echo "  Whenever you like:  bash install-minima.sh --deps"
     fi
 fi
 
@@ -393,7 +409,7 @@ else
         comp_atajos "$c" "$(comp_cfg "$c")" | sed 's/^/    /'
     done
 fi
-nota "Other commands: colors, design, dark, wallpapers, close  →  qs -c minima ipc call shell <command>"
+nota "Other commands: next, colors, design, dark, wallpapers, close  →  qs -c minima ipc call shell <command>"
 
 [ "$simular" -eq 0 ] && verificar
 
@@ -406,4 +422,4 @@ fi
 echo
 echo "${c1}Summary:${c0} $n_bien ok, $n_aviso warnings."
 if [ "$iniciar" -eq 0 ]; then echo "To see it now:  qs -c minima   (or log out and back in)"; fi
-echo "To remove it:    bash instalar-minima.sh --uninstall"
+echo "To remove it:    bash install-minima.sh --uninstall"

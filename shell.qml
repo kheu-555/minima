@@ -35,9 +35,9 @@ ShellRoot {
 
     Timer {
         interval: Math.max(1, Tema.cicloFondo) * 60000
-        running: Fondos.automatico && Tema.cicloFondo > 0 && Fondos.imagen === ""
+        running: Fondos.automatico && Tema.cicloFondo > 0
         repeat: true
-        onTriggered: Fondos.siguienteColor()
+        onTriggered: Fondos.siguienteFondo()
     }
 
     Lanzador {}
@@ -57,6 +57,7 @@ ShellRoot {
         function lock(): void { Estado.cerrar(); Estado.bloqueado = true }
         function wallpapers(): void { Estado.alternar("fondos") }
         function colors(): void { Fondos.siguienteColor() }
+        function next(): void { Fondos.siguienteFondo() }
         function design(): void { Fondos.siguienteDiseno() }
         function dark(): void { Fondos.alternarOscuro() }
         function widgets(): void { Fondos.alternarWidgetsImagen() }

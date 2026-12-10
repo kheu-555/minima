@@ -2,17 +2,31 @@
 
 A minimalist, playful desktop shell for Wayland, built with [Quickshell](https://quickshell.org). Fluid animations, a generated wallpaper that doubles as a power menu, and a four-color palette that themes your terminal too.
 
-## Features
+## Usage
 
-- **Generated wallpaper** with three designs that morph into each other: columns, stripes and circles (the circles are the power menu: lock, sleep, log out, restart, power off).
-- **Local image wallpapers** with a pillar transition, music-reactive lens and bars, and shell colors extracted from the image. Each effect can be toggled individually.
-- **Audio visualizer** (via `cava`): the sphere pulses with whatever is playing.
-- **Light / dark mode**, automatic by time of day, optional.
-- **Launcher** with app search and clipboard history.
-- **Notifications** grouped by app, swipe to dismiss.
-- **Lock screen** using PAM.
-- **Settings panel**: volume and output device, brightness, Wi-Fi, mute, do not disturb, screen recording (GPU Screen Recorder, editable command).
-- **Terminal theming**: Ghostty, btop, cava, micro and fastfetch follow the shell's palette.
+### Wallpaper clicks
+
+| Design | Left click | Right click | Middle click |
+|---|---|---|---|
+| Columns | Change colors | Switch to stripes | Next design |
+| Stripes | Back to columns | Change colors | Next design |
+| Circles (power menu) | On a circle: run it (log out, restart and power off ask for a second click). Outside: change colors | Back to columns | Next design |
+
+Hovering a stripe shows system, date, network or sound info. Clicks only apply to the generated wallpaper, not to local images.
+
+### Settings buttons
+
+| Button | Left click | Right click |
+|---|---|---|
+| Volume bar | Drag to set the level; click to show the audio outputs | n/a |
+| Brightness bar | Drag to set the level | n/a |
+| Wi-Fi / Mute / Do not disturb | Toggle | n/a |
+| Image colors | Toggle shell colors taken from the wallpaper image | n/a |
+| Image widgets | Turn all image effects on or off | Expand switches for Sphere, Bottom bars and Motion |
+| Dark mode | Toggle dark mode | n/a |
+| Auto switch | Toggle the automatic wallpaper change (colors, or local images with a circle reveal) | n/a |
+| Dark at night | Toggle automatic light/dark by time of day | n/a |
+| Record screen | Start or stop recording | Edit the recording command and pick a quick preset (1080p, 1440p, 4K) |
 
 ## Requirements
 
@@ -33,15 +47,29 @@ Manual install:
     cp -r minima ~/.config/quickshell/minima
     qs -c minima
 
-## Usage
+## Keybinds
 
-Control it from your compositor's keybinds:
+`install-minima.sh --keybinds` adds the default keys below to niri, Hyprland or sway. Every action is also available from the terminal or any other binding tool:
 
-    qs -c minima ipc call shell launcher
+    qs -c minima ipc call shell <command>
 
-Other commands: `settings`, `notifications`, `power`, `lock`, `wallpapers`, `colors`, `design`, `dark`, `widgets`, `record`, `close`.
+| Default key | Command | Action |
+|---|---|---|
+| Super + Space | `launcher` | Open the launcher (apps and clipboard) |
+| Super + N | `notifications` | Open the notifications center |
+| Super + Shift + S | `settings` | Open settings |
+| Super + Escape | `power` | Show the power menu (circles) |
+| Super + L | `lock` | Lock the screen |
+| Super + R | `record` | Start or stop screen recording |
+| none | `wallpapers` | Open the wallpaper gallery |
+| none | `colors` | Change colors |
+| none | `design` | Next wallpaper design |
+| none | `dark` | Toggle dark mode |
+| none | `widgets` | Toggle all image widgets |
+| none | `next` | Next wallpaper (colors, or the next local image) |
+| none | `close` | Close the open panel |
 
-Wallpaper: left click changes colors, right click switches design, middle click opens the power menu.
+Inside the shell: `Ctrl+V` in the launcher opens the clipboard history, `Enter` applies the selected item and `Esc` closes the panel.
 
 ## Customize
 

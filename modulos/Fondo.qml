@@ -37,6 +37,7 @@ PanelWindow {
         }
         const libre = frente === uno ? dos : uno
         libre.avance = 0
+        libre.circular = Fondos.circular && frente !== null
         libre.z = 2
         if (frente) frente.z = 1
         entrante = libre
@@ -60,7 +61,7 @@ PanelWindow {
     NumberAnimation {
         id: revelar
         property: "avance"
-        duration: 1900 * Tema.ritmo
+        duration: (target && target.circular ? 2600 : 1900) * Tema.ritmo
         onFinished: Qt.callLater(ventana.terminar)
     }
     function terminar() {
@@ -137,6 +138,7 @@ PanelWindow {
         id: capa
         property string ruta: ""
         property real avance: 0
+        property bool circular: false
         readonly property int estado: foto.status
         readonly property bool completa: avance >= 1
         function paso(v, ini, fin) {
@@ -177,7 +179,7 @@ PanelWindow {
                 topLeftRadius: Math.min(width / 2, height) * (1 - abre)
                 topRightRadius: topLeftRadius
                 color: Fondos.actual.columnas[index]
-                visible: !capa.completa && height > 0.5
+                visible: !capa.circular && !capa.completa && height > 0.5
                 Item {
                     x: -pilar.x; y: -pilar.y
                     width: capa.width; height: capa.height
@@ -190,6 +192,27 @@ PanelWindow {
                         fillMode: Image.PreserveAspectCrop
                         autoTransform: true
                     }
+                }
+            }
+        }
+        ClippingRectangle {
+            id: disco
+            readonly property real d: Math.hypot(capa.width, capa.height) * capa.paso(capa.avance, 0, 1)
+            width: d; height: d
+            x: (capa.width - d) / 2; y: (capa.height - d) / 2
+            radius: d / 2
+            color: "transparent"
+            visible: capa.circular && !capa.completa && d > 1
+            Item {
+                x: -disco.x; y: -disco.y
+                width: capa.width; height: capa.height
+                transform: Scale { origin.x: capa.width / 2; origin.y: capa.height / 2; xScale: capa.escala; yScale: capa.escala }
+                Image {
+                    anchors.fill: parent
+                    source: foto.source
+                    sourceSize: foto.sourceSize
+                    fillMode: Image.PreserveAspectCrop
+                    autoTransform: true
                 }
             }
         }
