@@ -40,7 +40,7 @@ Hovering a stripe shows system, date, network or sound info. Clicks only apply t
     cd minima
     bash install-minima.sh --keybinds --start
 
-The installer installs missing packages (pacman/AUR, apt, dnf), copies the shell to `~/.config/quickshell/minima`, adds autostart and keybinds to niri, Hyprland (Lua or classic config) or sway, validates the result with the compositor and restores your config if it is rejected. Useful flags: `--dry-run`, `--deps`, `--verify`, `--uninstall`.
+The installer installs missing packages (pacman/AUR, apt, dnf), copies the shell to `~/.config/quickshell/minima`, adds autostart and keybinds to niri, Hyprland (Lua or classic config) or sway, validates the result with the compositor and restores your config if it is rejected. Use --help o -h por more options.
 
 Manual install:
 
