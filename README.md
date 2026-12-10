@@ -51,5 +51,4 @@ Edit `servicios/Tema.qml`: the four palette colors, the wallpaper text (default:
 
 - Close other bars, wallpaper programs and notification daemons first (waybar, swaybg, mako, dunst...).
 - On sway the workspace dots are not shown (the protocol is not supported).
-- The Hyprland Lua config support is based on public documentation and has not been tested on a real system.
 - Space Grotesk is included under the SIL OFL (see `fuentes/OFL.txt`).
